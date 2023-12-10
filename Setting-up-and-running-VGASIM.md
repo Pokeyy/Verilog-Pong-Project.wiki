@@ -72,4 +72,35 @@ Run these commands in order:
 
 Verilator should now be installed.
 
-## 5) Setting up Visual Studio Code for WSL
+## 5) Cloning our project
+1. Make sure you're at your home directory `cd ~`
+2. Clone our project by running the command `git clone https://github.com/Pokeyy/Verilog-Pong-Project/`
+3. Move into our project folder by typing `cd Verilog-Pong-Project`
+4. Run `git pull`
+5. You should now have our project files. VGASIM is already included in the project repo and my VSCode compile commands are also included in the .vscode folder.
+ 
+## 6) Setting up Visual Studio Code for WSL
+1. Install Visual Studio Code in Windows
+2. Open the Extensions tab by pressing the button on the left side of the screen or by pressing `Ctrl+Shift+X`
+3. Look for and install the WSL and Remote Development extensions
+4. In Ubuntu, run the command `sudo apt-get install build-essential gdb`
+5. You should still be in the directory for our GitHub repo. Run the command `code .` This will open a VSCode session in the project directory.
+6. Go back to the extensions tab and install C/C++, C/C++ Extensions Pack (both by Microsoft), and Verilog HDL (by leafvmaple).
+You should be pretty set up at this point. You can familiarize yourself with VSCode if you haven't used it much before.
+
+## 7) Running Verilator and VGASIM
+1. Whenever you make changes to any Verilog files (.v), you need to rerun Verilator so that it can compile our Verilog modules into C++ code. I already have a command set up for this in the README.md file on the main repo page, but make sure you are in the Verilog-Pong-Project directory first:
+
+``verilator -cc -O3 --x-assign fast --x-initial fast --noassert pong_top.v && cd obj_dir && make OPT_FAST="-O1 -fstrict-aliasing -march=native" -f Vpong_top.mk Vpong_top__ALL.a && cd ..``
+
+2. Open/switch to the vgs_tb.cpp file in VSCode. After running Verilator, you can press the Play/Run C++ File button at the top right of the code window (looks like a play button) to compile the C++ code. The simulator should start automatically after building.
+
+## Extra notes:
+* I recommend working entirely within Ubuntu to simplify organization. That means you need to tell Vivado to open all files from inside Ubuntu. You can open the files by going to `\\wsl.localhost\Ubuntu\home`, double-clicking your username folder, then going into the Verilog-Pong-Project folder and selecting the .v files.
+* You can shutdown Ubuntu for whatever reason by typing the command `wsl --shutdown` in PowerShell or Command Prompt or the terminal inside of VSCode.
+* Since Ubuntu is inside a virtual machine, Windows connects to it via a local network interface. Within Ubuntu, you can type `explorer.exe .` to launch the file explorer at your current directory. You can also add Ubuntu as a network location in your file explorer:
+1. Open `This PC` on Windows
+2. Right click any blank space and click `Add a network location`
+3. Click Next twice or until it asks you to specify the location of your website
+4. Enter `\\wsl.localhost\Ubuntu` and hit next until finished
+5. You can now access Ubuntu's file system.
