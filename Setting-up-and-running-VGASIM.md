@@ -5,7 +5,7 @@ I used Windows Subsystem for Linux, a Linux emulator within Windows, to install 
 * Once fully set up, you can compile and simulate your changes in about a minute. Compare this to waiting 5+ minutes to generate bitstream and needing a VGA cable and a VGA monitor.
 
 **Cons**:
-* Can't simulate UART/USB inputs
+* Can't simulate UART/USB inputs (I have to detect keyboard inputs through my C++ code)
 * Simulation runs extremely slow compared to the real thing
 
 ***
@@ -95,6 +95,8 @@ You should be pretty set up at this point. You can familiarize yourself with VSC
 ``verilator -cc -O3 --x-assign fast --x-initial fast --noassert pong_top.v && cd obj_dir && make OPT_FAST="-O1 -fstrict-aliasing -march=native" -f Vpong_top.mk Vpong_top__ALL.a && cd ..``
 
 2. Open/switch to the vgs_tb.cpp file in VSCode. After running Verilator, you can press the Play/Run C++ File button at the top right of the code window (looks like a play button) to compile the C++ code. The simulator should start automatically after building.
+
+3. You can control the left and right paddles by focusing the VGA simulator window and using W/S keys for left paddle, Up Arrow/Down Arrow for right paddle. Currently, if you release any key it will reset any other input, so the keyboard input on the sim does not match the actual keyboard input on the FPGA.
 
 ## Extra notes:
 * I recommend working entirely within Ubuntu to simplify organization. That means you need to tell Vivado to open all files from inside Ubuntu. You can open the files by going to `\\wsl.localhost\Ubuntu\home`, double-clicking your username folder, then going into the Verilog-Pong-Project folder and selecting the .v files.
