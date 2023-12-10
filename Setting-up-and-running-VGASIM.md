@@ -1,4 +1,5 @@
 Setting up the VGA simulator from square one takes a lot of time (probably 30min to 1hr), but it is extremely useful and speeds up development time in certain areas. I found this most useful when trying to figure out the visuals of our code, but testing out stuff like the physics/collisions were not as useful since the simulator runs very slow and may act differently compared to on the FPGA.
+I used Windows Subsystem for Linux, a Linux emulator within Windows, to install Ubuntu and the VGA simulator. It's a lot of work but I think it's worth it.
 
 **Pros**:
 * Once fully set up, you can compile and simulate your changes in about a minute. Compare this to waiting 5+ minutes to generate bitstream and needing a VGA cable and a VGA monitor.
